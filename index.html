@@ -1,0 +1,1873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aakriti's NEET Planner 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #151820;
+    --surface2: #1c2030;
+    --border: #252a38;
+    --text: #e8eaf0;
+    --muted: #7a8099;
+    --physics: #4f9cf9;
+    --physics-bg: #0d1e35;
+    --chemistry: #f97b4f;
+    --chemistry-bg: #2a1408;
+    --biology: #4fca7a;
+    --biology-bg: #0a2115;
+    --accent: #c9a84c;
+    --accent-light: #e8c96a;
+    --complete: #4fca7a;
+    --incomplete: #f97b4f;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* GRAIN OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* LOGIN */
+  #loginWrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 24px;
+    background: var(--bg);
+  }
+
+  .login-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 48px 40px 40px;
+    width: 100%;
+    max-width: 420px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .login-card::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 50%; transform: translateX(-50%);
+    width: 300px; height: 200px;
+    background: radial-gradient(ellipse, rgba(201,168,76,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .login-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--accent-light);
+    text-align: center;
+    margin-bottom: 4px;
+  }
+
+  .login-sub {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.82rem;
+    margin-bottom: 36px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.5px;
+  }
+
+  .login-form-group { margin-bottom: 16px; }
+
+  .login-label {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 7px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .login-input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .login-input:focus { border-color: var(--accent); }
+
+  .login-input.error { border-color: #f94f4f; }
+
+  .login-error {
+    display: none;
+    color: #f94f4f;
+    font-size: 0.78rem;
+    margin-top: 10px;
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .login-error.visible { display: block; }
+
+  .login-btn {
+    width: 100%;
+    background: var(--accent);
+    border: none;
+    color: var(--bg);
+    padding: 13px;
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 20px;
+    letter-spacing: 0.3px;
+  }
+
+  .login-btn:hover { background: var(--accent-light); transform: translateY(-1px); }
+  .login-btn:active { transform: translateY(0); }
+
+  .login-footer {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 0.72rem;
+    color: var(--border);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .pw-wrap { position: relative; }
+  .pw-toggle {
+    position: absolute;
+    right: 12px; top: 50%; transform: translateY(-50%);
+    background: none; border: none;
+    color: var(--muted); cursor: pointer;
+    font-size: 1rem; padding: 4px;
+    transition: color 0.2s;
+  }
+  .pw-toggle:hover { color: var(--text); }
+
+  /* SCREENS */
+  .screen { display: none; min-height: 100vh; }
+  .screen.active { display: block; }
+
+  /* TOP BAR */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13,15,20,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: var(--accent-light);
+    letter-spacing: -0.5px;
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .breadcrumb span { color: var(--accent); cursor: pointer; }
+  .breadcrumb span:hover { color: var(--accent-light); }
+  .breadcrumb .sep { color: var(--border); }
+
+  .back-btn {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+  .back-btn:hover { background: var(--border); }
+  .back-btn.visible { display: flex; }
+
+  /* HERO */
+  .hero {
+    padding: 80px 32px 48px;
+    text-align: center;
+    position: relative;
+  }
+
+  .hero-glow {
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 300px;
+    background: radial-gradient(ellipse, rgba(201,168,76,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent-light);
+  }
+
+  .hero p {
+    color: var(--muted);
+    font-size: 1rem;
+    margin-top: 12px;
+    font-weight: 300;
+  }
+
+  .year-tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    padding: 20px 32px;
+    margin: 0 auto 40px;
+    max-width: 700px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+  }
+
+  .stat-item { text-align: center; }
+
+  .stat-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 1.4rem;
+    font-weight: 500;
+    display: block;
+  }
+  .stat-num.physics-color { color: var(--physics); }
+  .stat-num.chemistry-color { color: var(--chemistry); }
+  .stat-num.biology-color { color: var(--biology); }
+
+  .stat-label {
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    display: block;
+    margin-top: 2px;
+  }
+
+  /* MONTH GRID */
+  .section-title {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 28px;
+    color: var(--text);
+  }
+
+  .month-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 14px;
+    padding: 0 32px 60px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .month-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 18px;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .month-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--physics), var(--chemistry), var(--biology));
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  .month-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(201,168,76,0.1);
+  }
+
+  .month-card:hover::before { opacity: 1; }
+
+  .month-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .month-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  .month-dots {
+    display: flex;
+    gap: 3px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+
+  .month-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--border);
+  }
+
+  .month-dot.has-plan { background: var(--accent); }
+
+  /* DAY GRID */
+  .day-view-header {
+    padding: 32px 32px 0;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .day-view-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    margin-bottom: 24px;
+  }
+
+  .day-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    padding: 0 32px 60px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .day-header-cell {
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--muted);
+    letter-spacing: 1px;
+    padding: 8px 0;
+    text-transform: uppercase;
+  }
+
+  .day-cell {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 8px;
+    min-height: 64px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .day-cell:hover {
+    border-color: var(--accent);
+    background: var(--surface2);
+  }
+
+  .day-cell.empty { background: transparent; border-color: transparent; cursor: default; }
+  .day-cell.today { border-color: var(--accent); }
+
+  .day-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .day-cell.today .day-num {
+    background: var(--accent);
+    color: var(--bg);
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    margin-bottom: 4px;
+  }
+
+  .day-pill {
+    display: block;
+    font-size: 0.6rem;
+    padding: 2px 5px;
+    border-radius: 4px;
+    margin-bottom: 2px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .day-pill.physics { background: rgba(79,156,249,0.15); color: var(--physics); }
+  .day-pill.chemistry { background: rgba(249,123,79,0.15); color: var(--chemistry); }
+  .day-pill.biology { background: rgba(79,202,122,0.15); color: var(--biology); }
+
+  /* TIMETABLE VIEW */
+  .timetable-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 32px 60px;
+  }
+
+  .timetable-header {
+    padding: 32px 32px 24px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .timetable-date-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    margin-bottom: 6px;
+  }
+
+  .timetable-sub {
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+
+  .hour-row {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    margin-bottom: 8px;
+    min-height: 52px;
+  }
+
+  .hour-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    width: 52px;
+    flex-shrink: 0;
+    padding-top: 16px;
+    text-align: right;
+  }
+
+  .hour-slot {
+    flex: 1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 52px;
+  }
+
+  .hour-slot:hover { border-color: var(--muted); background: var(--surface2); }
+
+  .hour-slot.has-subject {
+    border-color: transparent;
+    cursor: default;
+  }
+
+  .hour-slot.physics-slot {
+    background: var(--physics-bg);
+    border-color: rgba(79,156,249,0.3);
+  }
+
+  .hour-slot.chemistry-slot {
+    background: var(--chemistry-bg);
+    border-color: rgba(249,123,79,0.3);
+  }
+
+  .hour-slot.biology-slot {
+    background: var(--biology-bg);
+    border-color: rgba(79,202,122,0.3);
+  }
+
+  .slot-subject {
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  .slot-subject.physics { color: var(--physics); }
+  .slot-subject.chemistry { color: var(--chemistry); }
+  .slot-subject.biology { color: var(--biology); }
+
+  .slot-topic {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .slot-empty-hint {
+    font-size: 0.75rem;
+    color: var(--border);
+    font-style: italic;
+  }
+
+  .slot-actions { display: flex; gap: 6px; }
+
+  .slot-btn {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.7rem;
+    padding: 3px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .slot-btn:hover { border-color: var(--muted); color: var(--text); }
+  .slot-btn.danger:hover { border-color: #f94f4f; color: #f94f4f; }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(4px);
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px;
+    width: 100%;
+    max-width: 520px;
+    max-height: 85vh;
+    overflow-y: auto;
+    position: relative;
+  }
+
+  .modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 24px;
+    padding-right: 32px;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 20px; right: 20px;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .modal-close:hover { border-color: var(--muted); color: var(--text); }
+
+  .form-group { margin-bottom: 18px; }
+
+  .form-label {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 8px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .form-select, .form-input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+  }
+
+  .form-select:focus, .form-input:focus { border-color: var(--accent); }
+
+  .time-range {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .submit-btn {
+    width: 100%;
+    background: var(--accent);
+    border: none;
+    color: var(--bg);
+    padding: 12px;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 4px;
+  }
+
+  .submit-btn:hover { background: var(--accent-light); }
+
+  /* SYLLABUS SCREEN */
+  .syllabus-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 32px 60px;
+  }
+
+  .syllabus-header {
+    padding: 32px 32px 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .subject-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+
+  .subject-tab {
+    padding: 9px 20px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.2s;
+    color: var(--muted);
+  }
+
+  .subject-tab:hover, .subject-tab.active { color: var(--text); }
+  .subject-tab.physics.active { background: var(--physics-bg); border-color: var(--physics); color: var(--physics); }
+  .subject-tab.chemistry.active { background: var(--chemistry-bg); border-color: var(--chemistry); color: var(--chemistry); }
+  .subject-tab.biology.active { background: var(--biology-bg); border-color: var(--biology); color: var(--biology); }
+
+  .progress-bar-wrap {
+    background: var(--border);
+    border-radius: 4px;
+    height: 6px;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.5s ease;
+  }
+
+  .progress-bar-fill.physics { background: var(--physics); }
+  .progress-bar-fill.chemistry { background: var(--chemistry); }
+  .progress-bar-fill.biology { background: var(--biology); }
+
+  .progress-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .unit-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+
+  .unit-header {
+    padding: 14px 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background 0.2s;
+    user-select: none;
+  }
+
+  .unit-header:hover { background: var(--surface2); }
+
+  .unit-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .unit-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-weight: 400;
+  }
+
+  .unit-badge.physics { background: rgba(79,156,249,0.15); color: var(--physics); }
+  .unit-badge.chemistry { background: rgba(249,123,79,0.15); color: var(--chemistry); }
+  .unit-badge.biology { background: rgba(79,202,122,0.15); color: var(--biology); }
+
+  .unit-progress {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .chevron {
+    transition: transform 0.2s;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .unit-body {
+    display: none;
+    border-top: 1px solid var(--border);
+  }
+
+  .unit-body.open { display: block; }
+
+  .chapter-item {
+    padding: 10px 18px 10px 32px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+
+  .chapter-item:last-child { border-bottom: none; }
+  .chapter-item:hover { background: var(--surface2); }
+
+  .chapter-toggle {
+    width: 18px; height: 18px;
+    border-radius: 5px;
+    border: 1.5px solid var(--border);
+    flex-shrink: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    margin-top: 1px;
+  }
+
+  .chapter-toggle.checked.physics { background: var(--physics); border-color: var(--physics); }
+  .chapter-toggle.checked.chemistry { background: var(--chemistry); border-color: var(--chemistry); }
+  .chapter-toggle.checked.biology { background: var(--biology); border-color: var(--biology); }
+
+  .chapter-toggle.checked::after { content: '✓'; color: white; font-size: 10px; font-weight: 700; }
+
+  .chapter-info { flex: 1; }
+
+  .chapter-name {
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+
+  .chapter-name.done {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+
+  .chapter-topics {
+    display: none;
+    margin-top: 8px;
+  }
+
+  .chapter-topics.open { display: block; }
+
+  .topic-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0 6px 4px;
+    border-bottom: 1px solid rgba(37,42,56,0.5);
+  }
+
+  .topic-item:last-child { border-bottom: none; }
+
+  .topic-toggle {
+    width: 14px; height: 14px;
+    border-radius: 3px;
+    border: 1.5px solid var(--border);
+    flex-shrink: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .topic-toggle.checked.physics { background: var(--physics); border-color: var(--physics); }
+  .topic-toggle.checked.chemistry { background: var(--chemistry); border-color: var(--chemistry); }
+  .topic-toggle.checked.biology { background: var(--biology); border-color: var(--biology); }
+  .topic-toggle.checked::after { content: '✓'; color: white; font-size: 8px; font-weight: 700; }
+
+  .topic-name {
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  .topic-name.done { text-decoration: line-through; color: rgba(122,128,153,0.5); }
+
+  .expand-topics-btn {
+    font-size: 0.72rem;
+    color: var(--muted);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 2px 0;
+    font-family: 'DM Sans', sans-serif;
+    text-decoration: underline;
+    transition: color 0.15s;
+    margin-top: 4px;
+    display: block;
+  }
+
+  .expand-topics-btn:hover { color: var(--text); }
+
+  /* NAV BOTTOM */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: rgba(13,15,20,0.95);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    padding: 10px 20px 14px;
+    z-index: 200;
+  }
+
+  .nav-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 8px 24px;
+    border-radius: 10px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.68rem;
+    transition: all 0.2s;
+    font-weight: 500;
+  }
+
+  .nav-btn:hover { background: var(--surface2); color: var(--text); }
+  .nav-btn.active { background: var(--surface2); color: var(--accent); }
+
+  .nav-icon { font-size: 1.1rem; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+  /* ANIMATIONS */
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  #syncStatus.spinning span { display: inline-block; animation: spin 1s linear infinite; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-in { animation: fadeIn 0.35s ease forwards; }
+
+  .screen.active { animation: fadeIn 0.3s ease; }
+
+  @media (max-width: 600px) {
+    .topbar { padding: 12px 16px; }
+    .month-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0 16px 80px; }
+    .day-grid { grid-template-columns: repeat(7, 1fr); gap: 4px; padding: 0 16px 80px; }
+    .timetable-container, .syllabus-container { padding: 0 16px 80px; }
+    .timetable-header, .syllabus-header { padding: 24px 16px 16px; }
+    .stats-bar { gap: 16px; margin: 0 16px 32px; }
+    .hero { padding: 48px 16px 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginWrap">
+  <div class="login-card">
+    <div class="login-logo">Aakriti ✦</div>
+    <div class="login-sub">NEET 2026 · Study Planner</div>
+    <div class="login-form-group">
+      <label class="login-label">Email ID</label>
+      <input class="login-input" id="loginEmail" type="email" placeholder="Enter your email" autocomplete="username" />
+    </div>
+    <div class="login-form-group">
+      <label class="login-label">Password</label>
+      <div class="pw-wrap">
+        <input class="login-input" id="loginPassword" type="password" placeholder="Enter your password" autocomplete="current-password" onkeydown="if(event.key==='Enter') doLogin()" />
+        <button class="pw-toggle" onclick="togglePw()" title="Show/hide password">👁</button>
+      </div>
+    </div>
+    <div class="login-error" id="loginError">Incorrect email or password. Please try again.</div>
+    <button class="login-btn" onclick="doLogin()">Sign In →</button>
+    <div class="login-footer">Private access only · Aakriti's planner</div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="appWrap" style="display:none;">
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <div class="logo">Aakriti ✦</div>
+    <div class="breadcrumb" id="breadcrumb"></div>
+  </div>
+  <button class="back-btn" id="backBtn" onclick="goBack()">← Back</button>
+  <div id="syncStatus" style="font-size:0.72rem;font-family:'DM Mono',monospace;color:var(--muted);white-space:nowrap;">⟳ Loading…</div>
+</div>
+
+<!-- SCREEN: HOME (months) -->
+<div class="screen active" id="homeScreen">
+  <div class="hero">
+    <div class="hero-glow"></div>
+    <div class="year-tag">NEET 2026 · Class XII</div>
+    <h1>Your Study<br><em>Planner</em></h1>
+    <p>Plan your days. Track your syllabus. Ace NEET.</p>
+  </div>
+
+  <div class="stats-bar" id="statsBar">
+    <div class="stat-item">
+      <span class="stat-num physics-color" id="statPhysics">0%</span>
+      <span class="stat-label">Physics</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num chemistry-color" id="statChemistry">0%</span>
+      <span class="stat-label">Chemistry</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num biology-color" id="statBiology">0%</span>
+      <span class="stat-label">Biology</span>
+    </div>
+  </div>
+
+  <p class="section-title">Pick a Month</p>
+  <div class="month-grid" id="monthGrid"></div>
+</div>
+
+<!-- SCREEN: DAYS -->
+<div class="screen" id="daysScreen">
+  <div class="day-view-header">
+    <div class="day-view-title" id="dayViewTitle">January 2026</div>
+  </div>
+  <div class="day-grid" id="dayGrid"></div>
+</div>
+
+<!-- SCREEN: TIMETABLE -->
+<div class="screen" id="timetableScreen">
+  <div class="timetable-header">
+    <div class="timetable-date-title" id="timetableDateTitle"></div>
+    <div class="timetable-sub">Tap any hour to schedule a study session</div>
+  </div>
+  <div class="timetable-container" id="timetableContainer"></div>
+</div>
+
+<!-- SCREEN: SYLLABUS -->
+<div class="screen" id="syllabusScreen">
+  <div class="syllabus-header">
+    <div class="day-view-title">Syllabus Tracker</div>
+    <div class="subject-tabs" id="subjectTabs">
+      <button class="subject-tab physics active" onclick="switchSubject('physics')">⚡ Physics</button>
+      <button class="subject-tab chemistry" onclick="switchSubject('chemistry')">🧪 Chemistry</button>
+      <button class="subject-tab biology" onclick="switchSubject('biology')">🌿 Biology</button>
+    </div>
+    <div class="progress-label" id="progressLabel">
+      <span id="progressText">0 chapters complete</span>
+      <span id="progressPct">0%</span>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill physics" id="progressFill" style="width:0%"></div>
+    </div>
+  </div>
+  <div class="syllabus-container" id="syllabusContainer"></div>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <button class="nav-btn active" id="navHome" onclick="showHome()">
+    <span class="nav-icon">📅</span>Planner
+  </button>
+  <button class="nav-btn" id="navSyllabus" onclick="showSyllabus()">
+    <span class="nav-icon">📚</span>Syllabus
+  </button>
+</div>
+
+<!-- MODAL: Add session -->
+<div class="modal-overlay" id="sessionModal">
+  <div class="modal">
+    <div class="modal-title" id="modalTitle">Schedule Study Session</div>
+    <button class="modal-close" onclick="closeModal()">✕</button>
+
+    <div class="form-group">
+      <label class="form-label">Subject</label>
+      <select class="form-select" id="subjectSelect" onchange="updateTopicSelect()">
+        <option value="">Select subject…</option>
+        <option value="physics">⚡ Physics</option>
+        <option value="chemistry">🧪 Chemistry</option>
+        <option value="biology">🌿 Biology</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Chapter / Topic</label>
+      <select class="form-select" id="topicSelect">
+        <option value="">Select subject first…</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Time Range</label>
+      <div class="time-range">
+        <select class="form-select" id="startHour"></select>
+        <select class="form-select" id="endHour"></select>
+      </div>
+    </div>
+
+    <button class="submit-btn" onclick="saveSession()">Add to Timetable ✦</button>
+  </div>
+</div>
+
+<script>
+// ============================
+// DATA
+// ============================
+const SYLLABUS = {
+  physics: [
+    {
+      unit: "Unit I – Electrostatics", chapters: [
+        { name: "Chapter 1: Electric Charges and Fields", topics: ["Electric charges", "Conservation of charge", "Coulomb's law", "Forces between multiple charges", "Electric field", "Electric field lines", "Electric flux", "Gauss's theorem", "Applications of Gauss's theorem"] },
+        { name: "Chapter 2: Electrostatic Potential and Capacitance", topics: ["Electric potential", "Potential due to a point charge", "Potential due to dipole", "Potential due to system of charges", "Equipotential surfaces", "Relation between field and potential", "Potential energy of a system of charges", "Conductors and insulators", "Dielectrics", "Capacitors and capacitance", "Combination of capacitors", "Energy stored in capacitor"] }
+      ]
+    },
+    {
+      unit: "Unit II – Current Electricity", chapters: [
+        { name: "Chapter 3: Current Electricity", topics: ["Electric current", "Drift velocity", "Ohm's law", "Resistance and resistivity", "Temperature dependence of resistance", "Electrical energy and power", "Combination of resistors", "Cells and EMF", "Internal resistance", "Kirchhoff's laws", "Wheatstone bridge", "Potentiometer"] }
+      ]
+    },
+    {
+      unit: "Unit III – Magnetic Effects of Current and Magnetism", chapters: [
+        { name: "Chapter 4: Moving Charges and Magnetism", topics: ["Magnetic force", "Motion in magnetic field", "Biot-Savart law", "Magnetic field on axis of circular loop", "Ampere's circuital law", "Force between two parallel currents", "Torque on current loop", "Moving coil galvanometer"] },
+        { name: "Chapter 5: Magnetism and Matter", topics: ["Bar magnet", "Magnetic field lines", "Earth's magnetism", "Magnetic properties of materials", "Diamagnetism", "Paramagnetism", "Ferromagnetism", "Electromagnets and permanent magnets"] }
+      ]
+    },
+    {
+      unit: "Unit IV – Electromagnetic Induction and Alternating Currents", chapters: [
+        { name: "Chapter 6: Electromagnetic Induction", topics: ["Faraday's laws", "Lenz's law", "Motional EMF", "Self-inductance", "Mutual inductance", "AC generator"] },
+        { name: "Chapter 7: Alternating Current", topics: ["AC voltage", "Phasors", "AC through resistor", "AC through inductor", "AC through capacitor", "LC oscillations", "LCR series circuit", "Resonance", "Power in AC circuit", "Transformers"] }
+      ]
+    },
+    {
+      unit: "Unit V – Electromagnetic Waves", chapters: [
+        { name: "Chapter 8: Electromagnetic Waves", topics: ["Displacement current", "Maxwell's equations", "EM wave characteristics", "EM spectrum", "Uses of different EM waves"] }
+      ]
+    },
+    {
+      unit: "Unit VI – Optics", chapters: [
+        { name: "Chapter 9: Ray Optics and Optical Instruments", topics: ["Reflection at spherical mirrors", "Refraction", "Total internal reflection", "Refraction at spherical surfaces", "Lenses", "Lens maker's equation", "Power of lens", "Combination of lenses", "Refraction through prism", "Scattering of light", "Eye", "Microscope", "Telescope"] },
+        { name: "Chapter 10: Wave Optics", topics: ["Wavefront", "Huygens principle", "Reflection and refraction using wavefronts", "Coherent sources", "Young's double slit experiment", "Interference", "Diffraction", "Single slit diffraction", "Polarisation", "Malus's law", "Brewster's law"] }
+      ]
+    },
+    {
+      unit: "Unit VII – Dual Nature of Radiation and Matter", chapters: [
+        { name: "Chapter 11: Dual Nature of Radiation and Matter", topics: ["Photoelectric effect", "Einstein's photoelectric equation", "Particle nature of light", "de Broglie hypothesis", "Davisson-Germer experiment"] }
+      ]
+    },
+    {
+      unit: "Unit VIII – Atoms and Nuclei", chapters: [
+        { name: "Chapter 12: Atoms", topics: ["Alpha-particle scattering", "Rutherford model", "Bohr model", "Energy levels", "Hydrogen spectrum", "Spectral series"] },
+        { name: "Chapter 13: Nuclei", topics: ["Nuclear size and density", "Binding energy", "Nuclear force", "Radioactivity", "Alpha, beta, gamma decay", "Nuclear fission", "Nuclear fusion", "Nuclear reactor"] }
+      ]
+    },
+    {
+      unit: "Unit IX – Electronic Devices", chapters: [
+        { name: "Chapter 14: Semiconductor Electronics", topics: ["Energy bands", "Intrinsic semiconductor", "Extrinsic semiconductor", "p-n junction", "Junction diode", "Rectifiers", "Zener diode", "LED", "Solar cell", "Photodiode", "Transistor", "Logic gates"] }
+      ]
+    }
+  ],
+  chemistry: [
+    {
+      unit: "Unit 1 – Solutions", chapters: [
+        { name: "Solutions", topics: ["Types of solutions", "Concentration expressions", "Solubility of gases", "Solid solutions", "Raoult's law", "Relative lowering of vapour pressure", "Elevation of boiling point", "Depression of freezing point", "Osmotic pressure", "Abnormal molecular mass", "Van't Hoff factor"] }
+      ]
+    },
+    {
+      unit: "Unit 2 – Electrochemistry", chapters: [
+        { name: "Electrochemistry", topics: ["Redox reactions", "EMF of a cell", "Standard electrode potential", "Nernst equation", "Gibbs energy and EMF", "Conductance in electrolytic solutions", "Specific and molar conductivity", "Kohlrausch's Law", "Electrolysis", "Dry cell and Galvanic cells", "Lead accumulator", "Fuel cells", "Corrosion"] }
+      ]
+    },
+    {
+      unit: "Unit 3 – Chemical Kinetics", chapters: [
+        { name: "Chemical Kinetics", topics: ["Rate of reaction", "Factors affecting rate", "Order and molecularity", "Rate law and rate constant", "Zero order reactions", "First order reactions", "Half-life", "Collision theory", "Activation energy", "Arrhenius equation"] }
+      ]
+    },
+    {
+      unit: "Unit 4 – d and f Block Elements", chapters: [
+        { name: "d and f Block Elements", topics: ["Electronic configuration of transition metals", "Properties of transition metals", "Ionization enthalpy", "Oxidation states", "Colour of transition metal compounds", "Catalytic property", "Magnetic properties", "Interstitial compounds", "K₂Cr₂O₇ preparation and properties", "KMnO₄ preparation and properties", "Lanthanides", "Actinides"] }
+      ]
+    },
+    {
+      unit: "Unit 5 – Coordination Compounds", chapters: [
+        { name: "Coordination Compounds", topics: ["Ligands and coordination number", "IUPAC nomenclature", "Werner's theory", "Valence Bond Theory (VBT)", "Crystal Field Theory (CFT)", "Colour and magnetic properties", "Stereoisomerism", "Importance in qualitative analysis"] }
+      ]
+    },
+    {
+      unit: "Unit 6 – Haloalkanes and Haloarenes", chapters: [
+        { name: "Haloalkanes and Haloarenes", topics: ["Nomenclature of haloalkanes", "Nature of C–X bond", "Physical properties", "Chemical properties of haloalkanes", "Optical rotation", "Substitution reactions of haloarenes", "Uses and environmental effects of halogen compounds"] }
+      ]
+    },
+    {
+      unit: "Unit 7 – Alcohols, Phenols and Ethers", chapters: [
+        { name: "Alcohols, Phenols and Ethers", topics: ["Nomenclature of alcohols", "Preparation of alcohols", "Properties of alcohols", "Mechanism of dehydration", "Methanol and ethanol uses", "Nomenclature of phenols", "Preparation of phenols", "Acidic nature of phenol", "Electrophilic substitution in phenols", "Nomenclature of ethers", "Preparation of ethers", "Properties of ethers"] }
+      ]
+    },
+    {
+      unit: "Unit 8 – Aldehydes, Ketones and Carboxylic Acids", chapters: [
+        { name: "Aldehydes and Ketones", topics: ["Nomenclature", "Nature of carbonyl group", "Preparation methods", "Physical and chemical properties", "Nucleophilic addition mechanism", "Reactivity of alpha hydrogen"] },
+        { name: "Carboxylic Acids", topics: ["Nomenclature", "Acidic nature", "Preparation methods", "Physical properties", "Chemical properties", "Uses"] }
+      ]
+    },
+    {
+      unit: "Unit 9 – Amines", chapters: [
+        { name: "Amines", topics: ["Nomenclature and classification", "Structure", "Preparation methods", "Physical and chemical properties", "Identification of primary/secondary/tertiary amines"] },
+        { name: "Diazonium Salts", topics: ["Preparation of diazonium salts", "Chemical reactions", "Importance in synthetic organic chemistry"] }
+      ]
+    },
+    {
+      unit: "Unit 10 – Biomolecules", chapters: [
+        { name: "Biomolecules", topics: ["Carbohydrates – classification", "Monosaccharides (glucose and fructose)", "D-L configuration", "Oligosaccharides", "Polysaccharides", "Proteins and amino acids", "Peptide bond and polypeptides", "Structure of proteins", "Denaturation", "Enzymes", "Hormones", "Vitamins", "Nucleic Acids – DNA and RNA"] }
+      ]
+    }
+  ],
+  biology: [
+    {
+      unit: "Unit VI – Reproduction", chapters: [
+        { name: "Chapter 2: Sexual Reproduction in Flowering Plants", topics: ["Flower structure", "Development of male gametophyte", "Development of female gametophyte", "Types of pollination", "Agencies of pollination", "Out breeding devices", "Pollen-pistil interaction", "Double fertilization", "Development of endosperm and embryo", "Development of seed and fruit", "Apomixis", "Parthenocarpy", "Polyembryony", "Seed dispersal"] },
+        { name: "Chapter 3: Human Reproduction", topics: ["Male reproductive system", "Female reproductive system", "Spermatogenesis", "Oogenesis", "Menstrual cycle", "Fertilization", "Embryo development", "Implantation", "Pregnancy and placenta", "Parturition", "Lactation"] },
+        { name: "Chapter 4: Reproductive Health", topics: ["Need for reproductive health", "STDs and prevention", "Birth control methods", "Contraception", "MTP", "Amniocentesis", "Infertility", "ART – IVF, ZIFT, GIFT"] }
+      ]
+    },
+    {
+      unit: "Unit VII – Genetics and Evolution", chapters: [
+        { name: "Chapter 5: Principles of Inheritance and Variation", topics: ["Mendelian inheritance", "Incomplete dominance", "Co-dominance", "Multiple alleles", "Blood groups", "Pleiotropy", "Polygenic inheritance", "Chromosome theory of inheritance", "Sex determination", "Linkage and crossing over", "Sex linked inheritance – haemophilia, colour blindness", "Thalassemia", "Down's syndrome", "Turner's syndrome", "Klinefelter's syndrome"] },
+        { name: "Chapter 6: Molecular Basis of Inheritance", topics: ["DNA as genetic material", "Structure of DNA", "Structure of RNA", "DNA packaging", "DNA replication", "Central Dogma", "Transcription", "Genetic code", "Translation", "Gene regulation – lac operon", "Human genome project", "DNA fingerprinting"] },
+        { name: "Chapter 7: Evolution", topics: ["Origin of life", "Evidence for biological evolution", "Darwin's contribution", "Modern synthetic theory", "Variation – mutation and recombination", "Natural selection", "Types of natural selection", "Gene flow and genetic drift", "Hardy-Weinberg principle", "Adaptive radiation", "Human evolution"] }
+      ]
+    },
+    {
+      unit: "Unit VIII – Biology and Human Welfare", chapters: [
+        { name: "Chapter 8: Human Health and Diseases", topics: ["Pathogens and parasites", "Malaria", "Dengue and Chikungunya", "Filariasis and Ascariasis", "Typhoid and Pneumonia", "Common cold and Amoebiasis", "Ringworm", "Basic immunology", "Vaccines", "Cancer", "HIV and AIDS", "Drug and alcohol abuse"] },
+        { name: "Chapter 10: Microbes in Human Welfare", topics: ["Microbes in food processing", "Microbes in industrial production", "Sewage treatment", "Energy generation", "Bio-control agents", "Bio-fertilizers", "Antibiotics"] }
+      ]
+    },
+    {
+      unit: "Unit IX – Biotechnology and its Applications", chapters: [
+        { name: "Chapter 11: Biotechnology – Principles and Processes", topics: ["Recombinant DNA technology", "Tools of recombinant DNA technology", "Processes in recombinant DNA technology"] },
+        { name: "Chapter 12: Biotechnology and its Applications", topics: ["Human insulin production", "Vaccine production", "Stem cell technology", "Gene therapy", "Genetically modified organisms", "Bt crops", "Transgenic animals", "Biosafety issues", "Biopiracy and patents"] }
+      ]
+    },
+    {
+      unit: "Unit X – Ecology and Environment", chapters: [
+        { name: "Chapter 13: Organisms and Populations", topics: ["Population interactions – mutualism", "Competition", "Predation", "Parasitism", "Population attributes", "Population growth", "Birth rate and death rate", "Age distribution"] },
+        { name: "Chapter 14: Ecosystem", topics: ["Ecosystem patterns and components", "Productivity", "Decomposition", "Energy flow", "Pyramids of number", "Pyramids of biomass", "Pyramids of energy"] },
+        { name: "Chapter 15: Biodiversity and its Conservation", topics: ["Biodiversity concept and patterns", "Importance of biodiversity", "Loss of biodiversity", "Hotspots", "Endangered organisms", "Extinction", "Red Data Book", "Biosphere reserves", "National parks", "Wildlife sanctuaries", "Ramsar sites"] }
+      ]
+    }
+  ]
+};
+
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const DAYS_IN_MONTH = [31,28,29,31,30,31,30,31,31,30,31,30,31]; // 2026 is not a leap year, Feb=28. But let's use 28.
+// Actually Feb 2026 = 28 days
+const MONTH_DAYS = [31,28,31,30,31,30,31,31,30,31,30,31];
+const DAY_NAMES = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const HOURS = ["12 AM","1 AM","2 AM","3 AM","4 AM","5 AM","6 AM","7 AM","8 AM","9 AM","10 AM","11 AM","12 PM","1 PM","2 PM","3 PM","4 PM","5 PM","6 PM","7 PM","8 PM","9 PM","10 PM","11 PM"];
+const HOUR_VALUES = Array.from({length:24},(_,i)=>i);
+
+// State
+let currentMonth = null;
+let currentDay = null;
+let editingSlot = null;
+let currentSubject = 'physics';
+let navHistory = [];
+
+// ============================
+// GOOGLE SHEETS SYNC
+// ============================
+const GS_URL = 'https://script.google.com/macros/s/AKfycbzqg4kfFcS7ldDiZd4X2GBHq1vu3TeNPqcnphryuk6fZJ25qE_Pq2jtIKlSexEj1uVWbA/exec';
+
+// In-memory cache (loaded once from Sheets, written back on every change)
+let _cache = { sessions: {}, completed: {} };
+let _syncTimer = null;
+let _pendingSync = false;
+let _loaded = false;
+
+function showSyncStatus(state) {
+  // state: 'saving' | 'saved' | 'error' | 'loading'
+  const el = document.getElementById('syncStatus');
+  if (!el) return;
+  const icons = { saving: '⟳', saved: '✦', error: '⚠', loading: '⟳' };
+  const labels = { saving: 'Saving…', saved: 'Synced', error: 'Sync error', loading: 'Loading…' };
+  const colors = { saving: 'var(--muted)', saved: 'var(--biology)', error: 'var(--chemistry)', loading: 'var(--muted)' };
+  el.innerHTML = `<span style="color:${colors[state]}">${icons[state]} ${labels[state]}</span>`;
+  if (state === 'saving' || state === 'loading') el.classList.add('spinning');
+  else el.classList.remove('spinning');
+}
+
+async function loadFromSheets() {
+  showSyncStatus('loading');
+  try {
+    const resp = await fetch(GS_URL + '?action=read', { method: 'GET' });
+    const text = await resp.text();
+    const data = JSON.parse(text);
+    _cache.sessions = data.sessions || {};
+    _cache.completed = data.completed || {};
+    _loaded = true;
+    showSyncStatus('saved');
+  } catch(e) {
+    // Fallback to localStorage if offline
+    _cache.sessions = JSON.parse(localStorage.getItem('neet_sessions') || '{}');
+    _cache.completed = JSON.parse(localStorage.getItem('neet_completed') || '{}');
+    _loaded = true;
+    showSyncStatus('error');
+    console.warn('Sheets load failed, using local cache:', e);
+  }
+}
+
+async function saveToSheets() {
+  showSyncStatus('saving');
+  // Also save to localStorage as backup
+  localStorage.setItem('neet_sessions', JSON.stringify(_cache.sessions));
+  localStorage.setItem('neet_completed', JSON.stringify(_cache.completed));
+  try {
+    await fetch(GS_URL, {
+      method: 'POST',
+      body: JSON.stringify({ sessions: _cache.sessions, completed: _cache.completed })
+    });
+    showSyncStatus('saved');
+  } catch(e) {
+    showSyncStatus('error');
+    console.warn('Sheets save failed, data kept locally:', e);
+  }
+}
+
+// Debounced save — waits 800ms after last change before writing
+function scheduleSave() {
+  if (_syncTimer) clearTimeout(_syncTimer);
+  _syncTimer = setTimeout(() => saveToSheets(), 800);
+}
+
+// Data accessors (all go through cache now)
+function getSessions() { return _cache.sessions; }
+function setSessions(s) { _cache.sessions = s; scheduleSave(); }
+function getCompleted() { return _cache.completed; }
+function setCompleted(c) { _cache.completed = c; scheduleSave(); }
+
+// ============================
+// NAVIGATION
+// ============================
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function updateBackBtn() {
+  const btn = document.getElementById('backBtn');
+  btn.classList.toggle('visible', navHistory.length > 0);
+}
+
+function updateBreadcrumb() {
+  const bc = document.getElementById('breadcrumb');
+  let parts = [];
+  if (navHistory.length >= 1) parts.push(`<span onclick="goToStep(0)">${MONTHS[currentMonth]}</span>`);
+  if (navHistory.length >= 2) parts.push(`<span class="sep">›</span><span onclick="goToStep(1)">${currentDay} ${MONTHS[currentMonth]}</span>`);
+  bc.innerHTML = parts.join('');
+}
+
+function goToStep(step) {
+  if (step === 0) {
+    navHistory = ['home'];
+    showDays(currentMonth);
+  }
+}
+
+function goBack() {
+  if (navHistory.length === 0) return;
+  const prev = navHistory.pop();
+  if (prev === 'home') { navHistory = []; showHome(true); }
+  else if (prev === 'days') { showDays(currentMonth, true); }
+  updateBackBtn();
+  updateBreadcrumb();
+}
+
+function showHome(back=false) {
+  if (!back) navHistory = [];
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('navHome').classList.add('active');
+  renderMonthGrid();
+  updateStats();
+  showScreen('homeScreen');
+  updateBackBtn();
+  updateBreadcrumb();
+}
+
+function showSyllabus() {
+  navHistory = [];
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('navSyllabus').classList.add('active');
+  renderSyllabus(currentSubject);
+  showScreen('syllabusScreen');
+  updateBackBtn();
+  updateBreadcrumb();
+}
+
+// ============================
+// MONTH GRID
+// ============================
+function renderMonthGrid() {
+  const sessions = getSessions();
+  const grid = document.getElementById('monthGrid');
+  grid.innerHTML = '';
+  MONTHS.forEach((m, i) => {
+    const card = document.createElement('div');
+    card.className = 'month-card fade-in';
+    card.style.animationDelay = (i*0.04)+'s';
+    // count days with sessions
+    const key = `${i+1}`;
+    let dots = '';
+    const dayKeys = Object.keys(sessions).filter(k => k.startsWith(`${i+1}-`));
+    const days = MONTH_DAYS[i];
+    const dotsArr = Array.from({length: Math.min(days, 21)}, (_, d) => {
+      const hasSession = dayKeys.some(k => k === `${i+1}-${d+1}`);
+      return `<div class="month-dot ${hasSession ? 'has-plan' : ''}"></div>`;
+    });
+    card.innerHTML = `
+      <span class="month-name">${m}</span>
+      <span class="month-num">2026 · ${days} days</span>
+      <div class="month-dots">${dotsArr.join('')}</div>
+    `;
+    card.onclick = () => showDays(i);
+    grid.appendChild(card);
+  });
+}
+
+// ============================
+// DAY GRID
+// ============================
+function showDays(monthIdx, back=false) {
+  if (!back) navHistory.push('home');
+  currentMonth = monthIdx;
+  document.getElementById('dayViewTitle').textContent = `${MONTHS[monthIdx]} 2026`;
+  renderDayGrid(monthIdx);
+  showScreen('daysScreen');
+  updateBackBtn();
+  updateBreadcrumb();
+}
+
+function renderDayGrid(monthIdx) {
+  const sessions = getSessions();
+  const grid = document.getElementById('dayGrid');
+  grid.innerHTML = '';
+  // Day headers
+  DAY_NAMES.forEach(d => {
+    const cell = document.createElement('div');
+    cell.className = 'day-header-cell';
+    cell.textContent = d;
+    grid.appendChild(cell);
+  });
+  // First day of month 2026
+  const firstDay = new Date(2026, monthIdx, 1).getDay();
+  // Empty cells
+  for (let i = 0; i < firstDay; i++) {
+    const empty = document.createElement('div');
+    empty.className = 'day-cell empty';
+    grid.appendChild(empty);
+  }
+  const totalDays = MONTH_DAYS[monthIdx];
+  const today = new Date();
+  for (let d = 1; d <= totalDays; d++) {
+    const cell = document.createElement('div');
+    cell.className = 'day-cell';
+    const isToday = today.getFullYear()===2026 && today.getMonth()===monthIdx && today.getDate()===d;
+    if (isToday) cell.classList.add('today');
+    const dayKey = `${monthIdx+1}-${d}`;
+    const daySessions = sessions[dayKey] || [];
+    const numEl = document.createElement('span');
+    numEl.className = 'day-num';
+    numEl.textContent = d;
+    cell.appendChild(numEl);
+    // Subject pills
+    const subjects = [...new Set(daySessions.map(s => s.subject))];
+    subjects.slice(0,3).forEach(sub => {
+      const pill = document.createElement('span');
+      pill.className = `day-pill ${sub}`;
+      pill.textContent = sub.charAt(0).toUpperCase()+sub.slice(1);
+      cell.appendChild(pill);
+    });
+    cell.onclick = () => showTimetable(monthIdx, d);
+    grid.appendChild(cell);
+  }
+}
+
+// ============================
+// TIMETABLE
+// ============================
+function showTimetable(monthIdx, day, back=false) {
+  if (!back) navHistory.push('days');
+  currentMonth = monthIdx;
+  currentDay = day;
+  const dateStr = `${day} ${MONTHS[monthIdx]} 2026`;
+  document.getElementById('timetableDateTitle').textContent = dateStr;
+  renderTimetable(monthIdx, day);
+  showScreen('timetableScreen');
+  updateBackBtn();
+  updateBreadcrumb();
+}
+
+function renderTimetable(monthIdx, day) {
+  const sessions = getSessions();
+  const dayKey = `${monthIdx+1}-${day}`;
+  const daySessions = sessions[dayKey] || [];
+  const container = document.getElementById('timetableContainer');
+  container.innerHTML = '';
+
+  HOUR_VALUES.forEach(h => {
+    const session = daySessions.find(s => s.startHour <= h && s.endHour > h);
+    const isStartOfSession = session && session.startHour === h;
+    const isMidSession = session && session.startHour < h;
+    if (isMidSession) return;
+
+    const row = document.createElement('div');
+    row.className = 'hour-row';
+
+    const label = document.createElement('div');
+    label.className = 'hour-label';
+    label.textContent = HOURS[h];
+    row.appendChild(label);
+
+    const slot = document.createElement('div');
+    slot.className = 'hour-slot';
+
+    if (session) {
+      slot.classList.add('has-subject', `${session.subject}-slot`);
+      const span = session.endHour - session.startHour;
+      slot.style.minHeight = (52 * span + 8*(span-1)) + 'px';
+      slot.innerHTML = `
+        <div>
+          <div class="slot-subject ${session.subject}">${session.subject.charAt(0).toUpperCase()+session.subject.slice(1)} · ${HOURS[session.startHour]} – ${HOURS[session.endHour]}</div>
+          <div class="slot-topic">${session.topic || 'No topic specified'}</div>
+        </div>
+        <div class="slot-actions">
+          <button class="slot-btn danger" onclick="deleteSession('${dayKey}', ${session.startHour})">✕ Remove</button>
+        </div>
+      `;
+    } else {
+      slot.innerHTML = `<span class="slot-empty-hint">+ Add session</span>`;
+      slot.onclick = () => openModal(h);
+    }
+
+    row.appendChild(slot);
+    container.appendChild(row);
+  });
+}
+
+function deleteSession(dayKey, startHour) {
+  const sessions = getSessions();
+  if (sessions[dayKey]) {
+    sessions[dayKey] = sessions[dayKey].filter(s => s.startHour !== startHour);
+    if (sessions[dayKey].length === 0) delete sessions[dayKey];
+    setSessions(sessions);
+    renderTimetable(currentMonth, currentDay);
+    renderDayGrid(currentMonth);
+  }
+}
+
+// ============================
+// MODAL
+// ============================
+function openModal(hour=8) {
+  editingSlot = hour;
+  // Populate hour selects
+  const startSel = document.getElementById('startHour');
+  const endSel = document.getElementById('endHour');
+  startSel.innerHTML = HOUR_VALUES.map(h => `<option value="${h}" ${h===hour?'selected':''}>${HOURS[h]}</option>`).join('');
+  endSel.innerHTML = HOUR_VALUES.map(h => `<option value="${h}" ${h===(hour+1)?'selected':''}>${HOURS[h]}</option>`).join('');
+  document.getElementById('subjectSelect').value = '';
+  document.getElementById('topicSelect').innerHTML = '<option value="">Select subject first…</option>';
+  document.getElementById('sessionModal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('sessionModal').classList.remove('open');
+}
+
+function updateTopicSelect() {
+  const sub = document.getElementById('subjectSelect').value;
+  const sel = document.getElementById('topicSelect');
+  if (!sub) { sel.innerHTML = '<option value="">Select subject first…</option>'; return; }
+  const chapters = SYLLABUS[sub].flatMap(u => u.chapters);
+  sel.innerHTML = '<option value="">Select chapter/topic…</option>';
+  SYLLABUS[sub].forEach(unit => {
+    const og = document.createElement('optgroup');
+    og.label = unit.unit;
+    unit.chapters.forEach(ch => {
+      const opt = document.createElement('option');
+      opt.value = ch.name;
+      opt.textContent = ch.name;
+      og.appendChild(opt);
+      ch.topics.forEach(t => {
+        const topt = document.createElement('option');
+        topt.value = t;
+        topt.textContent = '  ↳ ' + t;
+        og.appendChild(topt);
+      });
+    });
+    sel.appendChild(og);
+  });
+}
+
+function saveSession() {
+  const sub = document.getElementById('subjectSelect').value;
+  const topic = document.getElementById('topicSelect').value;
+  const startH = parseInt(document.getElementById('startHour').value);
+  const endH = parseInt(document.getElementById('endHour').value);
+  if (!sub) { alert('Please select a subject!'); return; }
+  if (endH <= startH) { alert('End time must be after start time!'); return; }
+  const dayKey = `${currentMonth+1}-${currentDay}`;
+  const sessions = getSessions();
+  if (!sessions[dayKey]) sessions[dayKey] = [];
+  // Remove conflicting
+  sessions[dayKey] = sessions[dayKey].filter(s => s.endHour <= startH || s.startHour >= endH);
+  sessions[dayKey].push({ subject: sub, topic, startHour: startH, endHour: endH });
+  sessions[dayKey].sort((a,b) => a.startHour - b.startHour);
+  setSessions(sessions);
+  closeModal();
+  renderTimetable(currentMonth, currentDay);
+  renderDayGrid(currentMonth);
+}
+
+// ============================
+// SYLLABUS
+// ============================
+let expandedUnits = {};
+let expandedChapters = {};
+
+function switchSubject(sub) {
+  currentSubject = sub;
+  document.querySelectorAll('.subject-tab').forEach(t => t.classList.remove('active'));
+  document.querySelector(`.subject-tab.${sub}`).classList.add('active');
+  expandedUnits = {};
+  expandedChapters = {};
+  renderSyllabus(sub);
+}
+
+function renderSyllabus(sub) {
+  const completed = getCompleted();
+  const container = document.getElementById('syllabusContainer');
+  container.innerHTML = '';
+  const fill = document.getElementById('progressFill');
+  fill.className = `progress-bar-fill ${sub}`;
+
+  const totalChapters = SYLLABUS[sub].reduce((s, u) => s + u.chapters.length, 0);
+  const doneChapters = SYLLABUS[sub].reduce((s, u) => s + u.chapters.filter(ch => completed[`${sub}_ch_${ch.name}`]).length, 0);
+  const pct = totalChapters ? Math.round(doneChapters/totalChapters*100) : 0;
+  fill.style.width = pct+'%';
+  document.getElementById('progressText').textContent = `${doneChapters} of ${totalChapters} chapters complete`;
+  document.getElementById('progressPct').textContent = pct+'%';
+
+  SYLLABUS[sub].forEach((unit, ui) => {
+    const block = document.createElement('div');
+    block.className = 'unit-block';
+    const unitDone = unit.chapters.filter(ch => completed[`${sub}_ch_${ch.name}`]).length;
+
+    const header = document.createElement('div');
+    header.className = 'unit-header';
+    header.innerHTML = `
+      <div class="unit-name">
+        <span>${unit.unit}</span>
+        <span class="unit-badge ${sub}">${unitDone}/${unit.chapters.length}</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div class="unit-progress">${unit.chapters.length} ch.</div>
+        <span class="chevron" id="chevron_u${ui}">${expandedUnits[ui] ? '▲' : '▼'}</span>
+      </div>
+    `;
+    header.onclick = () => toggleUnit(ui, block);
+    block.appendChild(header);
+
+    const body = document.createElement('div');
+    body.className = 'unit-body' + (expandedUnits[ui] ? ' open' : '');
+    body.id = `ubody_${ui}`;
+
+    unit.chapters.forEach((ch, ci) => {
+      const chKey = `${sub}_ch_${ch.name}`;
+      const isDone = !!completed[chKey];
+      const chItem = document.createElement('div');
+      chItem.className = 'chapter-item';
+
+      const toggle = document.createElement('div');
+      toggle.className = `chapter-toggle ${isDone ? 'checked '+sub : ''}`;
+      toggle.title = isDone ? 'Mark incomplete' : 'Mark complete';
+      toggle.onclick = (e) => { e.stopPropagation(); toggleChapter(sub, ch.name, chKey); };
+      chItem.appendChild(toggle);
+
+      const info = document.createElement('div');
+      info.className = 'chapter-info';
+      const chNameEl = document.createElement('div');
+      chNameEl.className = `chapter-name ${isDone ? 'done' : ''}`;
+      chNameEl.textContent = ch.name;
+      info.appendChild(chNameEl);
+
+      // Topics
+      if (ch.topics && ch.topics.length > 0) {
+        const expandBtn = document.createElement('button');
+        expandBtn.className = 'expand-topics-btn';
+        const topicsKey = `${sub}_${ui}_${ci}`;
+        expandBtn.textContent = expandedChapters[topicsKey] ? '▲ Hide topics' : `▼ Show ${ch.topics.length} topics`;
+        expandBtn.onclick = (e) => { e.stopPropagation(); toggleTopics(topicsKey, expandBtn, topicsDiv, sub); };
+        info.appendChild(expandBtn);
+
+        const topicsDiv = document.createElement('div');
+        topicsDiv.className = 'chapter-topics' + (expandedChapters[topicsKey] ? ' open' : '');
+        ch.topics.forEach(topic => {
+          const topicKey = `${sub}_topic_${topic}`;
+          const topicDone = !!completed[topicKey];
+          const ti = document.createElement('div');
+          ti.className = 'topic-item';
+          const tt = document.createElement('div');
+          tt.className = `topic-toggle ${topicDone ? 'checked '+sub : ''}`;
+          tt.onclick = (e) => { e.stopPropagation(); toggleTopic(sub, topic, topicKey); };
+          const tn = document.createElement('div');
+          tn.className = `topic-name ${topicDone ? 'done' : ''}`;
+          tn.textContent = topic;
+          ti.appendChild(tt);
+          ti.appendChild(tn);
+          topicsDiv.appendChild(ti);
+        });
+        info.appendChild(topicsDiv);
+      }
+
+      chItem.appendChild(info);
+      body.appendChild(chItem);
+    });
+
+    block.appendChild(body);
+    container.appendChild(block);
+  });
+}
+
+function toggleUnit(ui, block) {
+  expandedUnits[ui] = !expandedUnits[ui];
+  const body = block.querySelector('.unit-body');
+  const chev = block.querySelector('.chevron');
+  body.classList.toggle('open', expandedUnits[ui]);
+  chev.textContent = expandedUnits[ui] ? '▲' : '▼';
+}
+
+function toggleTopics(key, btn, div, sub) {
+  expandedChapters[key] = !expandedChapters[key];
+  div.classList.toggle('open', expandedChapters[key]);
+  const topicCount = div.querySelectorAll('.topic-item').length;
+  btn.textContent = expandedChapters[key] ? '▲ Hide topics' : `▼ Show ${topicCount} topics`;
+}
+
+function toggleChapter(sub, chName, chKey) {
+  const completed = getCompleted();
+  completed[chKey] = !completed[chKey];
+  setCompleted(completed);
+  renderSyllabus(sub);
+  updateStats();
+}
+
+function toggleTopic(sub, topicName, topicKey) {
+  const completed = getCompleted();
+  completed[topicKey] = !completed[topicKey];
+  setCompleted(completed);
+  renderSyllabus(sub);
+  updateStats();
+}
+
+// ============================
+// STATS
+// ============================
+function updateStats() {
+  const completed = getCompleted();
+  ['physics','chemistry','biology'].forEach(sub => {
+    const total = SYLLABUS[sub].reduce((s,u) => s + u.chapters.length, 0);
+    const done = SYLLABUS[sub].reduce((s,u) => s + u.chapters.filter(ch => completed[`${sub}_ch_${ch.name}`]).length, 0);
+    const pct = total ? Math.round(done/total*100) : 0;
+    const el = document.getElementById(`stat${sub.charAt(0).toUpperCase()+sub.slice(1)}`);
+    if (el) el.textContent = pct+'%';
+  });
+}
+
+// ============================
+// LOGIN
+// ============================
+const CREDS = { email: 'jhasnehil525@gmail.com', password: 'Aakriti@2701' };
+
+function doLogin() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const pw = document.getElementById('loginPassword').value;
+  const errEl = document.getElementById('loginError');
+  const emailEl = document.getElementById('loginEmail');
+  const pwEl = document.getElementById('loginPassword');
+
+  if (email === CREDS.email && pw === CREDS.password) {
+    errEl.classList.remove('visible');
+    emailEl.classList.remove('error');
+    pwEl.classList.remove('error');
+    sessionStorage.setItem('neet_auth', '1');
+    document.getElementById('loginWrap').style.display = 'none';
+    document.getElementById('appWrap').style.display = 'block';
+    initApp();
+  } else {
+    errEl.classList.add('visible');
+    emailEl.classList.add('error');
+    pwEl.classList.add('error');
+    pwEl.value = '';
+    pwEl.focus();
+  }
+}
+
+function togglePw() {
+  const input = document.getElementById('loginPassword');
+  input.type = input.type === 'password' ? 'text' : 'password';
+}
+
+async function initApp() {
+  await loadFromSheets();
+  showHome();
+}
+
+// ============================
+// INIT
+// ============================
+window.addEventListener('DOMContentLoaded', () => {
+  if (sessionStorage.getItem('neet_auth') === '1') {
+    document.getElementById('loginWrap').style.display = 'none';
+    document.getElementById('appWrap').style.display = 'block';
+    initApp();
+  } else {
+    document.getElementById('loginEmail').focus();
+  }
+});
+</script>
+</div> <!-- /appWrap -->
+</body>
+</html>
